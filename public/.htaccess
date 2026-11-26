@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /itally/public/
+
+# Redirect legacy .php page URLs to clean URLs (except router and index)
+RewriteCond %{THE_REQUEST} \s/+itally/public/(login|dashboard|sales|products|inventory|users|reports|settings|logout|account)\.php[\s?] [NC]
+RewriteRule ^(login|dashboard|sales|products|inventory|users|reports|settings|logout|account)\.php$ $1 [R=301,L]
+
+# Allow static assets and internal router files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(assets/|router\.php|index\.php) - [L]
+
+# Route clean paths
+RewriteRule ^$ router.php [QSA,L]
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ router.php [QSA,L]
